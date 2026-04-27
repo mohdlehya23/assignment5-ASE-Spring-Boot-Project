@@ -1,0 +1,24 @@
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+ */
+package com.example.orderservice.model;
+public class MenuItem {
+    private String itemId;
+    private String name;
+    private double price;
+    private boolean avilable;
+
+    public MenuItem() {}
+
+    // Getters and Setters
+    public String getItemId() { return itemId; }
+    public void setItemId(String itemId) { this.itemId = itemId; }
+    public String getName() { return name; }
+    public void setName(String name) { this.name = name; }
+    public double getPrice() { return price; }
+    public void setPrice(double price) { this.price = price; }
+
+    public boolean isAvailable() { return avilable; }
+    public void setAvailable(boolean available) { avilable = available; }
+}
