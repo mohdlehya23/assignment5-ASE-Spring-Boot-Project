@@ -7,7 +7,7 @@ public class MenuItem {
     private String itemId;
     private String name;
     private double price;
-    private boolean avilable;
+    private boolean available;
 
     public MenuItem() {}
 
@@ -19,6 +19,6 @@ public class MenuItem {
     public double getPrice() { return price; }
     public void setPrice(double price) { this.price = price; }
 
-    public boolean isAvailable() { return avilable; }
-    public void setAvailable(boolean available) { avilable = available; }
+    public boolean isAvailable() { return available; }
+    public void setAvailable(boolean available) { this.available = available; }
 }

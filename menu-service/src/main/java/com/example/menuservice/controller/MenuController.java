@@ -4,18 +4,38 @@
  */
 package com.example.menuservice.controller;
 
-import com.example.menuservice.model.MenuItem;
+import com.example.menuservice.dto.MenuItemDto;
+import com.example.menuservice.service.MenuService;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.Optional;
 
 @RestController
 @RequestMapping("/api/menu")
 public class MenuController {
 
+    private final MenuService menuService;
+
+    @Autowired
+    public MenuController(MenuService menuService) {
+        this.menuService = menuService;
+    }
+
     @GetMapping("/items/{itemId}")
-    public ResponseEntity<MenuItem> getMenuItem(@PathVariable String itemId) {
-        MenuItem item = new MenuItem(itemId, "Beef Burger", 8.50, true);
+    public ResponseEntity<MenuItemDto> getMenuItem(@PathVariable String itemId) {
+        System.out.println("Received request to get menu item with ID: " + itemId);
+        Optional<MenuItemDto> menuItemDtoOptional = menuService.getMenuItemById(itemId);
         
-        return ResponseEntity.ok(item);
+        return menuItemDtoOptional
+                .map(menuItemDto -> {
+                    System.out.println("Menu item found: " + menuItemDto.getName());
+                    return ResponseEntity.ok(menuItemDto);
+                })
+                .orElseGet(() -> {
+                    System.out.println("Menu item with ID " + itemId + " not found");
+                    return ResponseEntity.notFound().build();
+                });
     }
 }

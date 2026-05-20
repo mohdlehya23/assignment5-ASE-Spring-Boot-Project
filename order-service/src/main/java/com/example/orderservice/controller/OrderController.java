@@ -4,42 +4,29 @@
  */
 package com.example.orderservice.controller;
 
-import com.example.orderservice.model.MenuItem;
+import com.example.orderservice.service.OrderService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-import org.springframework.web.client.RestTemplate;
 
 @RestController
 @RequestMapping("/api/orders")
 public class OrderController {
 
+    private final OrderService orderService;
+
     @Autowired
-    private RestTemplate restTemplate;
+    public OrderController(OrderService orderService) {
+        this.orderService = orderService;
+    }
 
     @PostMapping("/create")
     public ResponseEntity<String> createOrder(@RequestParam String itemId) {
-       
-        String menuServiceUrl = "http://localhost:8081/api/menu/items/" + itemId;
+        System.out.println("Received request to create order for item ID: " + itemId);
         
-        try {
+        OrderService.OrderResult result = orderService.createOrder(itemId);
         
-            ResponseEntity<MenuItem> response = restTemplate.getForEntity(menuServiceUrl, MenuItem.class);
-            
-           
-            if (response.getStatusCode().is2xxSuccessful() && response.getBody().isAvailable()) {
-                String itemName = response.getBody().getName();
-                return ResponseEntity.ok("Success! Order placed for: " + itemName);
-            } else {
-                return ResponseEntity.badRequest().body("Failed: Item is not available right now.");
-            }
-         } catch (Exception e) {
-   
-    e.printStackTrace(); 
-    
-    return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
-            .body("Error: " + e.getMessage()); 
-}
+        return ResponseEntity.status(result.getStatus()).body(result.getMessage());
     }
 }
